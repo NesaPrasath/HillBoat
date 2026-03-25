@@ -1,23 +1,19 @@
 import logo from './logo.svg';
 import './App.css';
+import LoginPage from './Page/LoginPage';
+import DashBoard from './Page/DashBoard';
+import { Route, Routes } from 'react-router-dom';
+import DashBoardLayout from './Layouts/DashBoardLayout';
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Routes>
+        <Route path='/login' element={<LoginPage/>}/>
+        <Route path='/home' element={<DashBoardLayout/>}>
+          <Route index element={DashBoard}></Route>
+        </Route>
+      </Routes>
     </div>
   );
 }
